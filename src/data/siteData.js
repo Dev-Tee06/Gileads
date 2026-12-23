@@ -1,15 +1,15 @@
 export const BRAND = {
   name: 'Gileads Cleaning Services',
   shortName: 'Gileads',
-  city: 'Lagos, Nigeria',
+  city: 'Ikorodu, Lagos, Nigeria',
   tagline: 'Precision cleaning and garment care across Lagos.',
   // [CONFIRM] Items below are hidden in the UI when confirm: true
   contact: {
-    phone: { value: import.meta.env.VITE_PHONE_NUMBER || '', confirm: !import.meta.env.VITE_PHONE_NUMBER, label: 'Business Phone Number' },
-    whatsapp: { value: import.meta.env.VITE_WHATSAPP_NUMBER || '', confirm: !import.meta.env.VITE_WHATSAPP_NUMBER, label: 'WhatsApp Business Number' },
+    phone: { value: import.meta.env.VITE_PHONE_NUMBER || '+2349039700756', confirm: false, label: 'Business Phone Number' },
+    whatsapp: { value: import.meta.env.VITE_WHATSAPP_NUMBER || '+2349014482413', confirm: false, label: 'WhatsApp Business Number' },
     email: { value: import.meta.env.VITE_BUSINESS_EMAIL || '', confirm: !import.meta.env.VITE_BUSINESS_EMAIL, label: 'Official Contact Email' },
     hours: { value: '', confirm: true, label: 'Operating Hours' },
-    address: { value: '', confirm: true, label: 'Lagos Office Street Address' },
+    address: { value: 'Ikorodu, Lagos, Nigeria', confirm: false, label: 'Lagos Office Location' },
   },
   // [CONFIRM] Hidden sections that must not be invented
   hiddenSections: {
@@ -200,7 +200,7 @@ export const HOW_IT_WORKS = [
 export const CONFIRM_ITEMS = [
   '[CONFIRM] Exact NGN starting prices for all 8 cleaning services (src/data/pricing.js)',
   '[CONFIRM] Exact NGN prices for the 3 Laundry Subscription plans (src/data/pricing.js)',
-  '[CONFIRM] Official Lagos phone number & WhatsApp Business number (VITE_PHONE_NUMBER / VITE_WHATSAPP_NUMBER)',
+  'Official phone and WhatsApp numbers are configured',
   '[CONFIRM] Official business email address (VITE_BUSINESS_EMAIL)',
   '[CONFIRM] Operating hours & Lagos office street address',
   '[CONFIRM] Client testimonials (if you want a testimonials section added later)',

@@ -5,6 +5,8 @@
  * 3. Generates a pre-filled WhatsApp URL (VITE_WHATSAPP_NUMBER)
  */
 
+import { BRAND } from '../data/siteData';
+
 export function validateEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
 }
@@ -15,7 +17,7 @@ export function validatePhone(phone) {
 }
 
 export function buildWhatsAppUrl(summaryTitle, fields) {
-  const rawNumber = import.meta.env.VITE_WHATSAPP_NUMBER || '';
+  const rawNumber = import.meta.env.VITE_WHATSAPP_NUMBER || BRAND.contact.whatsapp.value;
   const cleanNumber = rawNumber.replace(/\D/g, '');
   const lines = [
     `*${summaryTitle} — Gileads Cleaning Services*`,
@@ -78,7 +80,7 @@ export async function submitToChannels({ formType, data }) {
     results.missingIntegrations.push('VITE_GOOGLE_SHEET_URL');
   }
 
-  if (!import.meta.env.VITE_WHATSAPP_NUMBER) {
+  if (!import.meta.env.VITE_WHATSAPP_NUMBER && !BRAND.contact.whatsapp.value) {
     results.missingIntegrations.push('VITE_WHATSAPP_NUMBER');
   }
 

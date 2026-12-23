@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { BRAND, SERVICES, LAUNDRY_SERVICE } from '../data/siteData';
 
 export default function Footer() {
-  const { phone, email, hours, address } = BRAND.contact;
+  const { phone, whatsapp, email, hours, address } = BRAND.contact;
 
   return (
     <footer className="bg-[#10233F] text-white border-t border-[#10233F]">
@@ -97,6 +97,19 @@ export default function Footer() {
                   Phone:{' '}
                   <a href={`tel:${phone.value}`} className="text-[#25D366] hover:underline">
                     {phone.value}
+                  </a>
+                </li>
+              )}
+              {!whatsapp.confirm && whatsapp.value && (
+                <li>
+                  WhatsApp:{' '}
+                  <a
+                    href={`https://wa.me/${whatsapp.value.replace(/\D/g, '')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#25D366] hover:underline"
+                  >
+                    {whatsapp.value}
                   </a>
                 </li>
               )}
